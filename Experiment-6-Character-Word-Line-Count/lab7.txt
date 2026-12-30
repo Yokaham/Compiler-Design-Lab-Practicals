@@ -1,0 +1,2 @@
+Compiler design is a core computer science subject
+Lexical analysis converts source code into tokens
