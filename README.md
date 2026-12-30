@@ -16,53 +16,68 @@ Seven Compiler Design Lab experiments implemented in C++ for B.Tech Computer Sci
 
 ## Requirements
 
-- **Language:** C++ (uses `<bits/stdc++.h>`)
+- **Language:** C++
 - **Compiler:** MinGW `g++` (tested with GCC 6.3.0 on Windows)
+- **Git:** installed and available in PATH
 
-## How to Clone
+## Practical mode: retrieve only the experiment you need
 
-```bash
-git clone https://github.com/Yokaham/Compiler-Design-Lab-Practicals.git
+The repository includes an interactive Windows selector, `GET-EXPERIMENT.bat`. It uses Git sparse checkout so the working tree contains the root instructions/selector plus the experiment folder you choose, rather than checking out all seven experiment folders.
+
+### First-time setup
+
+Open Command Prompt in the directory where you want the repository and run:
+
+```bat
+git clone --filter=blob:none --sparse https://github.com/Yokaham/Compiler-Design-Lab-Practicals.git
 cd Compiler-Design-Lab-Practicals
 ```
 
-## How to Compile and Run
+Then run:
 
-Navigate into the desired experiment folder and compile with `g++`:
+```bat
+GET-EXPERIMENT.bat
+```
 
-### Experiments 1, 2, 3, 5, 6, and 7
+Enter the experiment number (1–7). The selector checks out the matching experiment folder and updates it from the `main` branch.
 
-```bash
-cd Experiment-X-Folder-Name
+### When the examiner asks for another experiment
+
+Run `GET-EXPERIMENT.bat` again from the repository root and enter the new number. Git sparse checkout switches the working tree to the newly selected experiment folder. The root README and selector remain available.
+
+### Compile and run the selected experiment
+
+After selecting, enter the folder shown by the selector, for example:
+
+```bat
+cd Experiment-1-Infix-to-Postfix
 g++ main.cpp -o main.exe
 main.exe
 ```
 
-### Experiment 4 (Two Separate Implementations)
+Follow that experiment folder's README for its exact input and run instructions.
 
-The original file `lab5_original.cpp` contains **two separate `main()` functions** in the same file (one reading from standard input and one reading from `input.txt`), which causes a compilation error:
+## Experiment 4: two separate implementations
 
-```text
-error: redefinition of 'int main()'
-```
+The original `lab5_original.cpp` contains two `main()` functions in one file, causing a redefinition compilation error. It is preserved for reference. Use either of these independently compilable versions:
 
-It is preserved in `Experiment-4-Declarative-Statement/lab5_original.cpp` for reference. To compile and run Experiment 4, use the separated implementations:
+**Standard-input version**
 
-```bash
-cd Experiment-4-Declarative-Statement
-
-# Standard input version
+```bat
 g++ lab5_stdin.cpp -o lab5_stdin.exe
 lab5_stdin.exe
+```
 
-# File input version (reads input.txt in the same folder)
+**File-input version** (reads `input.txt` from the same folder)
+
+```bat
 g++ lab5_file.cpp -o lab5_file.exe
 lab5_file.exe
 ```
 
-## Notes on Input Files
+## Input-file notes
 
-- **Experiment 4 (`lab5_file.cpp`)** reads `input.txt` from the same folder. A sample `input.txt` is already included.
-- **Experiment 6 (`main.cpp`)** reads `lab7.txt` from the same folder. A generic sample `lab7.txt` is already included.
-- **Experiments 3 and 5** read multiline input until EOF. On Windows Command Prompt, press `Ctrl + Z` followed by `Enter` to end input.
-- **Experiment 7** reads multiline code until you type `END` on a new line.
+- **Experiment 4 (`lab5_file.cpp`):** reads `input.txt` from the same folder; a sample is included.
+- **Experiment 6:** reads `lab7.txt` from the same folder; a generic sample is included.
+- **Experiments 3 and 5:** read multiline input until EOF. In Windows Command Prompt, press `Ctrl+Z`, then `Enter`, to end input.
+- **Experiment 7:** reads multiline source code until `END` is entered on a new line.
